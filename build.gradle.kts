@@ -12,7 +12,9 @@ plugins {
 
 allprojects {
     group = "io.github.thibaultbee.srtdroid"
-    version = "1.10.0"
+    // Modified by Bitfocus: srtdroid 1.10.0 with the callback reference fixes from upstream's main
+    // branch. See CHANGELOG.md.
+    version = "1.10.0-bitfocus.1"
 }
 
 subprojects {

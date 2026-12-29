@@ -16,6 +16,9 @@ import java.net.InetSocketAddress
 
 /**
  * Checks that a closed [SrtSocket] is not kept reachable by a JNI global reference from its connect.
+ *
+ * Modified by Bitfocus for 1.10.0: without upstream's local-network permission rule, and with a test
+ * for the listener's reference.
  */
 class SrtSocketGlobalRefTest {
     private lateinit var server: SrtSocket
@@ -60,6 +63,22 @@ class SrtSocketGlobalRefTest {
         Thread.sleep(CONNECTION_TIMEOUT_MS * 2L)
 
         assertEquals(0, countReachable(references))
+    }
+
+    @Test
+    fun listeningThenClosedSocketIsReleased() {
+        val references = (1..CONNECTION_COUNT).map { listenThenClose() }
+
+        assertEquals(0, countReachable(references))
+    }
+
+    private fun listenThenClose(): WeakReference<SrtSocket> {
+        val socket = SrtSocket()
+        socket.setSockFlag(SockOpt.TRANSTYPE, Transtype.LIVE)
+        socket.bind(InetAddress.getLoopbackAddress(), 0)
+        socket.listen(1)
+        socket.close()
+        return WeakReference(socket)
     }
 
     private fun connectThenClose(): WeakReference<SrtSocket> {

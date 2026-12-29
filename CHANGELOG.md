@@ -1,6 +1,18 @@
 Changelog
 ==========
 
+Version 1.10.0-bitfocus.1
+-------------
+
+Built by Bitfocus from https://github.com/bitfocusas/srtdroid. Not an upstream release: version
+1.10.0 plus these commits from upstream's main branch (098a8967, b53b228b, c40f13bb, 61864407 and
+f3fb22d2). compileSdk stays 36.
+
+## Bug fixes:
+
+- core: free the JNI global references that every listen and connect kept for the life of the process
+- core: never return to libsrt, or detach a thread, with a Java exception pending
+
 Version 1.10.0
 -------------
 
